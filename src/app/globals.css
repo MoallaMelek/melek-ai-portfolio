@@ -73,7 +73,7 @@ h3 { font: 800 22px/1.15 var(--display); font-stretch: 112%; }
 .tone-orange { background: var(--orange); }
 .tone-blue { background: var(--blue); }
 .tone-navy { background: var(--navy); color: #fff; }
-.title { --fit: calc((min(100vw, 1480px) - 2 * var(--pad)) / (var(--len, 8) * .9)); font: 900 min(clamp(50px, 11.2vw, 178px), var(--fit))/.84 var(--display); font-stretch: 135%; letter-spacing: -.01em; }
+.title { --fit: calc((min(100vw, 1480px) - 2 * var(--pad)) / (var(--len, 8) * .9)); font: 900 min(clamp(50px, 11.2vw, 178px), var(--fit))/.93 var(--display); font-stretch: 135%; letter-spacing: -.01em; }
 .title span { display: block; white-space: nowrap; }
 /* Titles open like the hand does, as they come up the screen. */
 @supports (animation-timeline: view()) {
@@ -276,7 +276,7 @@ td.n { font-weight: 800; font-variant-numeric: tabular-nums; }
 .limits li { padding-left: 26px; position: relative; }
 .limits li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; background: #000; }
 .next { display: block; text-decoration: none; padding-block: clamp(50px, 9vh, 110px); }
-.next .wrap > span { font-size: 20px; }
+.next .wrap > span { display: block; font-size: 20px; margin-bottom: 14px; }
 .next .title { font-size: min(clamp(44px, 9vw, 140px), var(--fit)); }
 .next:hover .title { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .08em; }
 .nf { min-height: 100svh; display: grid; align-content: center; gap: 26px; }

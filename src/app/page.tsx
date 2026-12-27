@@ -118,7 +118,7 @@ export default function Home() {
         <Room
           slug="telekinesis"
           title={["Telekinesis"]}
-          lead="Touch something on your desk through the webcam, pinch, and lift it out of the picture. The app fills in the desk behind it, on a laptop with no graphics card."
+          lead="Touch something on your desk through the webcam, pinch, and lift it out of the picture. The app fills in the desk behind it, on a laptop with no graphics card. These frames are the real app working on a drawn desk."
         >
           <div className="wrap">
             <Telekinesis />
