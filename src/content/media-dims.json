@@ -1,15 +1,75 @@
 {
- "/projects/ghosthands/demo-poster.webp": [
+ "/projects/agent-crash-lab/matrix.webp": [
+  1440,
+  900
+ ],
+ "/projects/agent-crash-lab/timeline.webp": [
+  650,
+  1140
+ ],
+ "/projects/declic/ensemble.webp": [
+  1500,
+  816
+ ],
+ "/projects/declic/fingering.webp": [
+  1500,
+  904
+ ],
+ "/projects/declic/guitar.webp": [
+  1500,
+  904
+ ],
+ "/projects/declic/prediction.webp": [
+  1500,
+  904
+ ],
+ "/projects/declic/score.webp": [
+  1500,
+  904
+ ],
+ "/projects/declic/tour-poster.webp": [
   960,
-  470
+  579
  ],
- "/projects/ghosthands/interface.webp": [
-  1424,
-  1488
+ "/projects/declic/transcription.webp": [
+  1500,
+  904
  ],
- "/projects/ghosthands/results.webp": [
-  1800,
-  480
+ "/projects/gestbot/learn.webp": [
+  1440,
+  1000
+ ],
+ "/projects/gestbot/live.webp": [
+  1440,
+  1159
+ ],
+ "/projects/gestbot/studio-poster.webp": [
+  900,
+  450
+ ],
+ "/projects/hydra/accept.webp": [
+  1500,
+  844
+ ],
+ "/projects/hydra/blocked.webp": [
+  1500,
+  844
+ ],
+ "/projects/hydra/check.webp": [
+  1500,
+  844
+ ],
+ "/projects/hydra/home.webp": [
+  1500,
+  844
+ ],
+ "/projects/hydra/mission.webp": [
+  1500,
+  844
+ ],
+ "/projects/hydra/replay-poster.webp": [
+  1100,
+  570
  ],
  "/projects/memory-dungeon/dashboard.webp": [
   631,
@@ -42,50 +102,6 @@
  "/projects/memory-dungeon/training-curves.webp": [
   1600,
   640
- ],
- "/projects/payment-observability/alerts.webp": [
-  1520,
-  728
- ],
- "/projects/payment-observability/analyst.webp": [
-  1520,
-  728
- ],
- "/projects/payment-observability/dashboard.webp": [
-  1520,
-  728
- ],
- "/projects/protein-synthesis/architecture.webp": [
-  1600,
-  3000
- ],
- "/projects/protein-synthesis/baseline-vs-model.webp": [
-  1800,
-  889
- ],
- "/projects/protein-synthesis/cai-scatter.webp": [
-  1800,
-  892
- ],
- "/projects/protein-synthesis/dna-flow.webp": [
-  1800,
-  897
- ],
- "/projects/protein-synthesis/pipeline-execution.webp": [
-  1800,
-  892
- ],
- "/projects/protein-synthesis/ranking.webp": [
-  1800,
-  873
- ],
- "/projects/protein-synthesis/residuals.webp": [
-  1800,
-  883
- ],
- "/projects/protein-synthesis/shap.webp": [
-  1800,
-  887
  ],
  "/projects/reward-goblin/distance-poster.webp": [
   870,

@@ -1,66 +1,95 @@
+import { m, v } from "../media";
 import type { Project } from "../types";
 
+const S = "hydra";
+
 export const hydra: Project = {
-  slug: "hydra",
+  slug: S,
   title: "Hydra",
-  oneLiner: "A desktop app that runs Claude Code and OpenAI Codex agents in parallel, with a manager agent that coordinates the others over MCP.",
-  question: "What does it take to supervise ten coding agents at once without losing track of any of them?",
+  oneLiner: "A desktop app that runs coding agents as a team: one plans, one builds, another reviews, and nothing ships without proof.",
+  question: "How do you let several coding agents work on your project without taking their word for anything?",
   year: "2026",
-  status: "Desktop app · packaging pipeline for macOS, Windows and Linux · no public release yet · MIT",
-  domains: ["agents", "systems"],
-  stack: ["TypeScript", "React", "Electron", "MCP", "node-pty", "xterm.js", "Zod", "Vitest", "Firebase"],
+  status: "Supervised developer preview. No public release yet.",
+  stack: ["TypeScript", "Electron", "React", "Node.js", "SQLite", "WebSocket", "Zod"],
   repo: "https://github.com/MoallaMelek/Hydra-Agent-Orchestrator",
-  headline: { value: "7 MCP tools", label: "let one manager agent spawn, prompt, read and restart up to 10 concurrent agents" },
-  hue: 145,
+  headline: { value: "0", label: "lines reached the project when its own test run caught a regression the agents had introduced" },
+  cover: v(S, "replay", "Replay of a real Hydra mission on its map: plan, build, review and checks in recorded order"),
   limits: [
-    "Usage and cost figures are parsed from CLI output: signals, not billing data.",
-    "No public release has been cut yet, and builds are unsigned.",
+    "A developer preview: signing, updates and wider hardware testing are still to do, and nothing has been released.",
+    "Project checks run as your own user, so it should only be used on repositories you trust.",
+    "Part of the usage of Codex is reported without a price, so the costs shown are incomplete.",
   ],
   sections: [
     {
-      id: "what",
-      title: "One window, many agents",
+      id: "missions",
+      title: "Two real missions",
       blocks: [
         {
           type: "prose",
           body: [
-            "Each agent runs in its own real PTY terminal, grouped by project. A chat view focuses on one agent; a grid view tiles a whole project and can broadcast one prompt to all of them. Workspace state survives restarts, and previous Claude sessions can be imported and resumed.",
-            "The interesting part is the manager: a special agent that runs its own HTTP/SSE MCP server, so another model can orchestrate the fleet through tools.",
+            "Both ran on the same night in October 2026 from open-ended prompts giving the agents full autonomy. Claude Code planned and reviewed, Codex wrote the code.",
           ],
         },
-        { type: "exhibit", id: "hydra" },
+        {
+          type: "table",
+          head: ["", "Telekinesis", "Vector"],
+          rows: [
+            ["Work", "5 agent runs, 3 revisions", "7 agent runs, 4 revisions"],
+            ["Review by a second agent", "Approved", "Changes requested"],
+            ["Tests run by Hydra", "Failing, then passing", "Passing, then failing"],
+            ["Outcome", "Branch kept", "Nothing applied to the project"],
+          ],
+        },
+        { type: "media", media: m(S, "mission", "The Vector mission: three agents around a clock of stages, with revisions and their checks") },
       ],
     },
     {
-      id: "features",
-      title: "Built to be operated",
+      id: "rules",
+      title: "Evidence before trust",
       blocks: [
         {
           type: "notes",
           items: [
-            { title: "Headless runs", body: "Queue background prompts without a terminal, with structured JSONL logs per run, search, filtering and session resume." },
-            { title: "Budgets", body: "Daily usage rollups per project and agent, soft token and USD budgets, and warnings at a configurable threshold." },
-            { title: "Remote control", body: "Scan a QR code on the desktop; a PWA on the phone joins the session with an explicit handshake and lists agents by project." },
-            { title: "Observability", body: "Rotating structured logs, renderer and main-process error capture, and an exportable diagnostics bundle." },
+            { title: "Every change is isolated", body: "Agents work in their own Git worktree and branch. Your files stay untouched until you accept." },
+            { title: "Hydra runs the tests itself", body: "It records exit codes against the exact commit, before and after. An agent saying that tests pass is never evidence." },
+            { title: "A second agent reviews", body: "It reads the change together with the real test results. Rounds of fixes are bounded." },
+            { title: "Budgets", body: "Each task has limits on cost, tokens, time and number of runs." },
+          ],
+        },
+        {
+          type: "gallery",
+          items: [
+            m(S, "accept", "A mission waiting for a decision, with Accept, Request changes and Reject", "Waiting for a decision. Recorded test mission."),
+            m(S, "blocked", "Hydra refusing a delivery because a required check failed", "A required check failed, so delivery is refused. Recorded test mission."),
+            m(S, "check", "A failed test explained in plain language", "A failed test, explained."),
+            m(S, "home", "Hydra home screen with a map of the project", "Describe a change, see the project."),
           ],
         },
       ],
     },
     {
       id: "system",
-      title: "Under the hood",
-      deep: true,
+      title: "How it is built",
       blocks: [
+        {
+          type: "flow",
+          flow: {
+            stages: [
+              { label: "Desktop app", lanes: ["Electron", "React map and replay"] },
+              { label: "Local engine", lanes: ["HTTP and WebSocket API", "validated with Zod"] },
+              { label: "Orchestrator", lanes: ["stages", "budgets", "policy"] },
+              { label: "Workers", lanes: ["Claude Code and Codex adapters", "Git worktrees", "check runner"] },
+              { label: "SQLite journal", note: "Tasks, runs, evidence and events, kept locally" },
+            ],
+          },
+        },
         {
           type: "spec",
           items: [
-            ["Shell", "Electron 33, electron-vite + Vite 5"],
-            ["UI", "React 18 + TypeScript, chat and grid views"],
-            ["Terminals", "node-pty + xterm.js"],
-            ["Orchestration", "Model Context Protocol SDK, HTTP/SSE server inside the app"],
-            ["Validation", "Zod"],
-            ["Quality", "Vitest + React Testing Library; CI lint, typecheck and tests on Ubuntu and Windows"],
-            ["Packaging", "electron-builder; tag-triggered CI workflow for DMG, Windows installer, AppImage + .deb, and a Homebrew tap updater"],
+            ["Pipeline", "Plan, implement, review, fix, verify, demo, approval"],
+            ["Checks", "Node, Python, Go, Rust, Java, C and C++, or your own list"],
+            ["Accounts", "Uses the command-line tools you are signed in to and never stores credentials"],
+            ["Phone", "Off by default, time-limited, paired over an encrypted channel"],
           ],
         },
       ],

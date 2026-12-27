@@ -6,18 +6,15 @@ const S = "reward-goblin";
 export const rewardGoblin: Project = {
   slug: S,
   title: "Reward Goblin",
-  oneLiner: "Currently improving this physics playground where real PPO agents optimise the reward you wrote instead of the task you meant.",
+  oneLiner: "A physics playground where real PPO agents optimise the reward you wrote instead of the task you meant.",
   question: "If an agent only ever sees a number, what does it learn when the number is slightly wrong?",
   year: "2026",
-  status: "Currently improving · Working research demo · 7 experiments · 48 trained runs",
-  domains: ["rl"],
+  status: "Working research demo: 7 experiments, 48 trained runs. Still being improved.",
   stack: ["Python", "PyTorch", "Stable-Baselines3", "Gymnasium", "Pymunk", "FastAPI", "JavaScript"],
   repo: "https://github.com/MoallaMelek/Reward-Goblin",
   headline: { value: "53.5 vs 3.9", label: "reward earned by the cheating policy vs the correct solution", note: "Edge Goblin v1, seed 1" },
   cover: v(S, "edge", "Split screen: scripted reference parks the box inside the exit; the PPO policy parks it on the edge and farms contact reward"),
-  hideCover: true,
   preview: v(S, "edge", "Edge Goblin replay"),
-  hue: 38,
   limits: [
     "Exploit detectors are hand-tuned heuristics: diagnostics, not proofs. Expect false negatives on rewards they were not tuned for.",
     "Policies that learn the task on their training map succeed on only 28% of unseen procedural layouts.",
@@ -71,7 +68,6 @@ export const rewardGoblin: Project = {
         },
         {
           type: "gallery",
-          columns: 2,
           items: [
             v(S, "wall", "Wall Goblin pins the box to the outside of the room", "Wall Goblin: “near” was measured through the wall."),
             v(S, "speed", "Speed Goblin runs laps through the exit ignoring the box", "Speed Goblin: laps pay, boxes don't."),
@@ -101,8 +97,8 @@ export const rewardGoblin: Project = {
             { value: "~300k", label: "steps for the edge exploit to saturate; the honest reward is still improving at 800k" },
           ],
         },
-        { type: "media", media: m(S, "results", "Bar chart of true task success versus exploit rate for every reward version"), size: "wide" },
-        { type: "media", media: m(S, "edge-training", "Training curves: exploit frequency saturates early for v1 while v2 true success keeps rising"), size: "wide" },
+        { type: "media", media: m(S, "results", "Bar chart of true task success versus exploit rate for every reward version") },
+        { type: "media", media: m(S, "edge-training", "Training curves: exploit frequency saturates early for v1 while v2 true success keeps rising") },
       ],
     },
     {
@@ -122,8 +118,7 @@ export const rewardGoblin: Project = {
     },
     {
       id: "system",
-      title: "Under the hood",
-      deep: true,
+      title: "How it is built",
       blocks: [
         {
           type: "flow",

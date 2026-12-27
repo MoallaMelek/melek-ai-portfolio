@@ -9,14 +9,12 @@ export const vector: Project = {
   oneLiner: "A webcam becomes a spatial input device: pinch, drag and throw real Windows windows with your hands.",
   question: "Can an ordinary webcam feel like a trackpad that floats in the air, without firing when you just wave?",
   year: "2026",
-  status: "Working app · 146 tests · live-hand tuning still to do",
-  domains: ["vision"],
+  status: "Working app with 146 tests. Tuning on live hands is still to do.",
   stack: ["Python", "MediaPipe", "OpenCV", "NumPy", "Qt", "Win32 API", "PyTorch"],
   repo: "https://github.com/MoallaMelek/Vector-CS",
   headline: { value: "1 in 11.5 min", label: "accidental commands under adversarial synthetic motion; zero clicks, drags or throws" },
   cover: v(S, "hud-demo", "Vector heads-up display: grab, drag, throw-to-snap and air drawing"),
   preview: v(S, "hud-demo", "Vector HUD replay"),
-  hue: 200,
   limits: [
     "The demo is the real HUD painter and gesture engine driven by a synthetic hand. A live screen recording is still to be made.",
     "Thresholds have not yet been tuned with real hands in front of the camera; multi-monitor throws are tested only on synthetic layouts.",
@@ -33,7 +31,7 @@ export const vector: Project = {
             "Vector watches your hands and moves real windows, not a mock-up, through the Win32 API. Point to aim, pinch to click, pinch and hold to grab, release while moving fast to throw a window to a screen edge or another monitor. Two hands resize; an open palm switches apps; three fingers draw on the screen.",
           ],
         },
-        { type: "exhibit", id: "vector-gestures" },
+        { type: "exhibit", id: "desktop" },
       ],
     },
     {
@@ -73,7 +71,6 @@ export const vector: Project = {
         },
         {
           type: "gallery",
-          columns: 2,
           items: [
             m(S, "hud-pinch", "Pinch locks onto the window under the cursor", "Pinch locks the target."),
             m(S, "hud-throw", "Throw right snaps the window to the right half", "Throw right: snap."),
@@ -85,8 +82,7 @@ export const vector: Project = {
     },
     {
       id: "system",
-      title: "Under the hood",
-      deep: true,
+      title: "How it is built",
       blocks: [
         {
           type: "flow",

@@ -14,7 +14,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   };
   return (
     <button type="button" className="copy" onClick={copy} data-done={done}>
-      <span aria-live="polite">{done ? "Copied" : failed ? "Copy failed — try again" : label}</span>
+      <span aria-live="polite">{done ? "Copied" : failed ? "Could not copy" : label}</span>
     </button>
   );
 }

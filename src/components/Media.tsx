@@ -10,10 +10,6 @@ type Props = {
   caption?: boolean;
   /** Load eagerly (above the fold). */
   priority?: boolean;
-  /** Use object-fit: contain (charts, screenshots that must not be cropped). */
-  contain?: boolean;
-  /** Override the frame's aspect ratio, e.g. "16 / 9". Defaults to the intrinsic ratio. */
-  ratio?: string;
 };
 
 const reducedMotion = () =>
@@ -25,8 +21,6 @@ export function MediaFigure({
   className = "",
   caption = true,
   priority,
-  contain,
-  ratio,
 }: Props) {
   const [failed, setFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -36,13 +30,13 @@ export function MediaFigure({
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth === 0) setFailed(true);
   }, []);
-  const aspect = ratio ?? `${media.width} / ${media.height}`;
+  const aspect = `${media.width} / ${media.height}`;
   const cap = media.caption;
 
   return (
     <figure className={`media ${className}`}>
       <div
-        className={`media__frame${contain ? " media__frame--contain" : ""}`}
+        className="media__frame"
         style={{ aspectRatio: aspect }}
       >
         {failed ? (
@@ -180,7 +174,7 @@ export function AutoVideo({
             onClick={fullscreen}
             aria-label="View video fullscreen"
           >
-            Full
+            Full screen
           </button>
         </div>
       ) : null}

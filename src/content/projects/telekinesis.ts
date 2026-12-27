@@ -9,13 +9,11 @@ export const telekinesis: Project = {
   oneLiner: "Touch a real object in the webcam image, pinch, and lift its appearance out of the video while the background is reconstructed behind it.",
   question: "Can you pick up anything on your desk, in video, without a class list or a 3D model?",
   year: "2026",
-  status: "Working local app · CPU only · honest limitations documented",
-  domains: ["vision"],
+  status: "Working local app, CPU only",
   stack: ["Python", "OpenCV", "MediaPipe", "EdgeSAM", "ONNX Runtime", "NumPy"],
   repo: "https://github.com/MoallaMelek/Telekinesis-CV",
   headline: { value: "0.3–1.1 s", label: "EdgeSAM encode on a laptop CPU, run once per selection; tracking is per-frame" },
   cover: m(S, "step-3", "A red mug lifted out of the scene by a pinch, with its original spot filled in"),
-  hue: 12,
   limits: [
     "Segmentation varies with contrast, clutter, thin, transparent or reflective objects.",
     "Without a clean plate or scene memory, the hole is inpainted: expect a blurry patch. Shadows outside the mask stay visible.",
@@ -53,8 +51,7 @@ export const telekinesis: Project = {
     },
     {
       id: "system",
-      title: "Under the hood",
-      deep: true,
+      title: "How it is built",
       blocks: [
         {
           type: "spec",

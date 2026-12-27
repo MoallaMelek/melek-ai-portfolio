@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RenderBlock } from "@/components/Blocks";
-import { DepthLink } from "@/components/DepthToggle";
 import { MediaFigure } from "@/components/Media";
+import { Title } from "@/components/Title";
 import { Toc } from "@/components/Toc";
-import { domains, getProject, projects } from "@/content";
+import { getProject, projects, tones } from "@/content";
 import { SITE_URL } from "@/content/profile";
+
+/** Titles break after their first word: "Agent / Crash Lab". */
+const titleLines = (t: string) => (t.includes(" ") ? [t.slice(0, t.indexOf(" ")), t.slice(t.indexOf(" ") + 1)] : [t]);
 
 export const dynamicParams = false;
 
@@ -33,14 +36,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const p = getProject(slug);
   if (!p) notFound();
 
-  const idx = projects.findIndex((x) => x.slug === p.slug);
-  const next = projects[(idx + 1) % projects.length];
-  const overview = p.sections.filter((s) => !s.deep);
-  const deep = p.sections.filter((s) => s.deep);
-  const toc = [
-    ...p.sections.map((s) => ({ id: s.id, title: s.title, deep: !!s.deep })),
-    { id: "limits", title: "Limits", deep: false },
-  ];
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const tone = tones[p.slug];
+  const toc = [...p.sections.map((s) => ({ id: s.id, title: s.title })), { id: "limits", title: "What it can't do yet" }];
 
   const ld = {
     "@context": "https://schema.org",
@@ -48,145 +46,85 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     name: p.title,
     description: p.oneLiner,
     codeRepository: p.repo,
-    programmingLanguage: p.stack.filter((s) => ["Python", "TypeScript", "JavaScript", "C++", "PHP"].includes(s)),
+    programmingLanguage: p.stack.filter((s) => ["Python", "TypeScript", "JavaScript", "C (AVR)"].includes(s)),
     author: { "@id": `${SITE_URL}/#person` },
     url: `${SITE_URL}/projects/${p.slug}/`,
   };
 
-  let n = 0;
   return (
-    <article className="case" style={{ "--hue": p.hue } as React.CSSProperties}>
+    <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <header className="case__head">
+      <header className={`case__head tone-${tone}`}>
         <div className="wrap">
-          <nav className="case__crumbs label" aria-label="Breadcrumb">
-            <Link href="/#work">← All work</Link>
-            <span>
-              Case study {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-            </span>
-            <span>{p.domains.map((d) => domains[d].label).join(" · ")}</span>
-          </nav>
-          <h1 className="case__title">{p.title}</h1>
-          <div className="case__intro">
-            <div>
+          <Title as="h1" lines={titleLines(p.title)} />
+          <div className="case__grid">
+            <div className="case__intro">
               <p className="case__q">{p.question}</p>
-              <p className="muted" style={{ maxWidth: "58ch" }}>
-                {p.oneLiner}
-              </p>
-              <div className="case__headline">
-                <b>{p.headline.value}</b>
-                <span>
-                  {p.headline.label}
-                  {p.headline.note ? ` (${p.headline.note})` : ""}
-                </span>
-              </div>
+              <p>{p.oneLiner}</p>
             </div>
             <dl className="case__meta">
               <div>
-                <dt>Year</dt>
-                <dd>{p.year}</dd>
+                <dt>{p.headline.value}</dt>
+                <dd>{p.headline.label}</dd>
               </div>
               <div>
                 <dt>Status</dt>
                 <dd>{p.status}</dd>
               </div>
               <div>
-                <dt>Stack</dt>
+                <dt>Built with</dt>
                 <dd>{p.stack.join(", ")}</dd>
               </div>
-              <div>
-                <dt>Source</dt>
-                <dd>
-                  <a className="ext" href={p.repo}>
-                    {p.repo.replace("https://github.com/", "")}
+              <div className="row">
+                <a className="btn" href={p.repo}>
+                  Code on GitHub
+                </a>
+                {p.live ? (
+                  <a className="btn" href={p.live.url}>
+                    {p.live.label}
                   </a>
-                </dd>
+                ) : null}
               </div>
             </dl>
           </div>
         </div>
       </header>
 
-      {p.cover && p.cover.kind === "video" && !p.hideCover ? (
-        <div className="wrap case__cover">
-          <MediaFigure media={p.cover} priority caption={false} />
-        </div>
-      ) : null}
-
       <div className="wrap">
+        {p.cover?.kind === "video" ? (
+          <div className="case__cover">
+            <MediaFigure media={p.cover} priority caption={false} />
+          </div>
+        ) : null}
         <div className="case__body">
           <Toc items={toc} />
           <div>
-            {overview.map((s) => (
+            {p.sections.map((s) => (
               <section className="csec" id={s.id} key={s.id} aria-labelledby={`${s.id}-h`}>
-                <div className="csec__head">
-                  <span className="label">{String(++n).padStart(2, "0")}</span>
-                  <h2 id={`${s.id}-h`}>{s.title}</h2>
-                </div>
-                <div className="csec__blocks">
-                  {s.blocks.map((b, i) => (
-                    <RenderBlock key={i} block={b} />
-                  ))}
-                </div>
+                <h2 id={`${s.id}-h`}>{s.title}</h2>
+                {s.blocks.map((b, i) => (
+                  <RenderBlock key={i} block={b} tone={tone} />
+                ))}
               </section>
             ))}
-
-            {deep.length ? (
-              <div className="csec overview-only">
-                <div className="deep-hint">
-                  <p>
-                    {deep.length === 1 ? "One more section" : `${deep.length} more sections`} for engineers: architecture,
-                    hyper-parameters and design decisions.
-                  </p>
-                  <DepthLink>Show under the hood</DepthLink>
-                </div>
-              </div>
-            ) : null}
-
-            {deep.map((s) => (
-              <section className="csec csec--deep deep-only" id={s.id} key={s.id} aria-labelledby={`${s.id}-h`}>
-                <div className="csec__head">
-                  <span className="label">{String(++n).padStart(2, "0")}</span>
-                  <h2 id={`${s.id}-h`}>{s.title}</h2>
-                  <span className="deep-badge">Under the hood</span>
-                </div>
-                <div className="csec__blocks">
-                  {s.blocks.map((b, i) => (
-                    <RenderBlock key={i} block={b} />
-                  ))}
-                </div>
-              </section>
-            ))}
-
             <section className="csec" id="limits" aria-labelledby="limits-h">
-              <div className="csec__head">
-                <span className="label">{String(++n).padStart(2, "0")}</span>
-                <h2 id="limits-h">What it doesn&apos;t do (yet)</h2>
-              </div>
-              <div className="limits">
-                <ol>
-                  {p.limits.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ol>
-              </div>
-              <p style={{ marginTop: 24 }}>
-                <a className="link-arrow ext" href={p.repo}>
-                  Read the code and the full results on GitHub
-                </a>
-              </p>
+              <h2 id="limits-h">What it can&apos;t do yet</h2>
+              <ul className="limits">
+                {p.limits.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
             </section>
-
-            <nav className="next" aria-label="Next case study">
-              <Link href={`/projects/${next.slug}`}>
-                <span className="label">Next case study</span>
-                <b>{next.title}</b>
-                <span className="muted">{next.oneLiner}</span>
-              </Link>
-            </nav>
           </div>
         </div>
       </div>
+
+      <Link className={`next tone-${tones[next.slug]}`} href={`/projects/${next.slug}/`}>
+        <div className="wrap">
+          <span>Next project</span>
+          <Title lines={titleLines(next.title)} />
+        </div>
+      </Link>
     </article>
   );
 }

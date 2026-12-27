@@ -1,39 +1,35 @@
-// Personal facts, all taken from Melek's CV (September 2026) and GitHub profile.
-// Phone number, street address and date of birth are deliberately not published.
+// Personal facts, taken from Melek's CV and GitHub profile (December 2026).
+// Phone number, street address and date of birth are deliberately not published here.
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://melek-moalla.vercel.app").replace(/\/$/, "");
 
 export const profile = {
   name: "Melek Moalla",
-  role: "AI engineering student",
-  school: "ESPRIT",
-  schoolFull: "ESPRIT, École Supérieure Privée d'Ingénierie et de Technologies",
-  location: "Tunis, Tunisia",
+  school: "ESPRIT, École Supérieure Privée d'Ingénierie et de Technologies",
   email: "moalla.melek09@gmail.com",
   github: "https://github.com/MoallaMelek",
-  githubHandle: "MoallaMelek",
-  /** Set this when you want LinkedIn on the site; it is hidden while null. */
-  linkedin: "https://www.linkedin.com/in/melek-moalla-14a5a4357" as string | null,
-  /** Path under /public to a CV without phone/address, or null to hide the link. */
-  cv: "/Melek-Moalla-CV.pdf" as string | null,
+  linkedin: "https://www.linkedin.com/in/melek-moalla-14a5a4357",
+  cv: "/Melek-Moalla-CV.pdf",
+  business: "https://melek-business.vercel.app",
   description:
-    "Melek Moalla, AI engineering student at ESPRIT in Tunisia. Reinforcement learning, computer vision and agent systems, each project shipped with the measurement that tests it.",
+    "Melek Moalla, AI engineering student at ESPRIT in Tunis. A music teacher made of ten AI models, a neural network for an Arduino, agents that cheat, and a page you control with your hand.",
 };
 
-export const now = [
-  "Turning phone video into metric 3D reconstructions with uncertainty attached (ATLAS).",
-  "Collecting real human demonstrations for GhostHands to replace its synthetic teacher.",
-  "Recording live sessions for Vector so its gesture thresholds get tuned on real hands.",
+export const jobs = [
+  {
+    where: "MS Solutions Group",
+    role: "Software and AI intern",
+    when: "Summer 2026",
+    what: "Real-time payment monitoring with FastAPI, WebSockets and Redis, fraud alerts, and a chatbot over the dashboard data, for a platform with 300+ customers in 30+ countries.",
+  },
+  { where: "Telnet", role: "Software intern", when: "2024 to 2025", what: "Built and deployed a live metrics dashboard with Docker from the supervisor's specification." },
+  { where: "Shamash IT", role: "Web development intern", when: "2023 to 2024", what: "User-facing web interfaces." },
 ];
 
-export const timeline: { when: string; what: string; detail?: string; kind: "study" | "work" | "build" | "award" }[] = [
-  { when: "2028", what: "Engineering degree, Computer Science, Artificial Intelligence track", detail: "ESPRIT · expected", kind: "study" },
-  { when: "Sep 2026", what: "Reward Goblin, Dungeon With Amnesia, Vector, Telekinesis, GhostHands, Hydra", detail: "An intense month of building, all public on GitHub", kind: "build" },
-  { when: "Summer 2026", what: "Software & AI Intern, MS Solutions Group", detail: "Real-time transaction monitoring with FastAPI, WebSockets and Redis; an LLM chatbot over dashboard data", kind: "work" },
-  { when: "2025–2026", what: "AI specialisation year · NVIDIA certificates in Machine Learning, Deep Learning and Generative AI", detail: "Plant DNA deep-learning project selected for the Bal des Projets showcase", kind: "study" },
-  { when: "2024–2025", what: "Ranked 1st in the annual class ranking", detail: "LogiXpress wins at the Bal des Projets; WaveWorx selected", kind: "award" },
-  { when: "2024–2025", what: "Software Intern, Telnet", detail: "Built and deployed a Docker-based live metrics dashboard from supervisor specifications", kind: "work" },
-  { when: "2023–2024", what: "Ranked 2nd in the annual class ranking", detail: "Linux game and Arduino controller selected for the Bal des Projets", kind: "award" },
-  { when: "2023–2024", what: "Web Development Intern, Shamash IT", detail: "User-facing interfaces in HTML, CSS and JavaScript", kind: "work" },
-  { when: "2023", what: "Baccalaureate in Mathematics", detail: "Lycée El Menzah 9", kind: "study" },
+export const certificates = [
+  { by: "NVIDIA", name: "Fundamentals of Deep Learning", url: "https://learn.nvidia.com/certificates?id=nQezqvF2S3GIgeoy1hNHKw" },
+  { by: "NVIDIA", name: "Generative AI with Diffusion Models", url: "https://learn.nvidia.com/certificates?id=IkT2VY9-TWGR3EvSAaeFNA" },
+  { by: "AWS", name: "Agentic AI Solutions and Tool Integrations", url: "https://coursera.org/verify/DQZ61608JYWW" },
+  { by: "AWS", name: "Analyze Requirements and Design GenAI Solutions", url: "https://coursera.org/verify/KN4I9UGNT0WZ" },
+  { by: "Vanderbilt University", name: "AI Agents and Agentic AI with Python", url: "https://coursera.org/verify/3SRF1BKFHQ9M" },
 ];

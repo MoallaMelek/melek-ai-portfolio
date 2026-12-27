@@ -1,20 +1,22 @@
 import Link from "next/link";
 
-export const metadata = { title: "Not found" };
+export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <div className="wrap nf">
-      <span className="label">404 · Nothing recorded here</span>
-      <h1>No episode at this address.</h1>
-      <p className="muted" style={{ maxWidth: "46ch" }}>
-        The page you asked for doesn&apos;t exist, or it moved. Everything that does exist is on the index.
-      </p>
-      <p>
-        <Link className="link-arrow" href="/">
-          Back to the work <span className="arr">→</span>
-        </Link>
-      </p>
+    <div className="tone-yellow">
+      <div className="wrap nf">
+        <h1 className="title">
+          <span>No page</span>
+          <span>here</span>
+        </h1>
+        <p className="lead">The address is wrong or the page has moved. All the projects are on the home page.</p>
+        <p>
+          <Link className="btn" href="/#work">
+            See the projects
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

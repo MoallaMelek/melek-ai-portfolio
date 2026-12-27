@@ -3,7 +3,7 @@
 //
 //   node scripts/build-media.mjs <dir-containing-cloned-repos> [<telekinesis-sheet.jpg>]
 //
-// Every source path below was inspected by hand before inclusion (see MEDIA.md for provenance).
+// Every source path below was inspected by hand before inclusion.
 // LogiXpress/Festy screenshots were reviewed and deliberately not shipped (watermarks, coordinates, SMS photos).
 import { execFileSync } from "node:child_process";
 import { mkdirSync, existsSync } from "node:fs";
@@ -47,11 +47,6 @@ const jobs = {
       "docs/images/hud-carousel.png": "hud-carousel",
     },
   },
-  ghosthands: {
-    repo: "GhostHands",
-    video: { "assets/demo.gif": "demo" },
-    image: { "assets/interface.jpg": "interface", "assets/results.png": "results" },
-  },
   "memory-dungeon": {
     repo: "Reinforcement-Learning-Memory-Dungeon",
     image: {
@@ -63,27 +58,6 @@ const jobs = {
       "results/showcase/success_by_architecture.png": "success-by-architecture",
       "results/ablation/hidden_control.png": "hidden-control",
       "results/ablation/hidden_treatment.png": "hidden-treatment",
-    },
-  },
-  "protein-synthesis": {
-    repo: "AI-Driven-Therapeutic-Protein-Plant-Synthesis",
-    image: {
-      "assets/architecture/system-architecture.png": "architecture",
-      "assets/screenshots/01-pipeline-execution.jpg": "pipeline-execution",
-      "assets/screenshots/02-cai-vs-proxy-target-scatter.jpg": "cai-scatter",
-      "assets/screenshots/05-dna-protein-visual-flow.jpg": "dna-flow",
-      "assets/screenshots/07-baseline-vs-model-comparison.jpg": "baseline-vs-model",
-      "assets/screenshots/08-shap-local-explanation.jpg": "shap",
-      "assets/screenshots/09-prediction-quality-and-residuals.jpg": "residuals",
-      "assets/screenshots/10-production-ranking-dashboard.jpg": "ranking",
-    },
-  },
-  "payment-observability": {
-    repo: "Real-Time-Payment-Observability-Dashboard",
-    image: {
-      "assets/screenshots/dashboard-overview.png": "dashboard",
-      "assets/screenshots/conversational-analyst.png": "analyst",
-      "assets/screenshots/analytics-and-alerts.png": "alerts",
     },
   },
 };

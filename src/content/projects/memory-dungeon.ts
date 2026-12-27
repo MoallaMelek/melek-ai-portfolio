@@ -9,13 +9,11 @@ export const memoryDungeon: Project = {
   oneLiner: "A PPO laboratory that tests whether agents remember what they can no longer see, by deleting their memory mid-episode.",
   question: "How much does intelligence depend on remembering what is no longer visible?",
   year: "2026",
-  status: "Research demo · one training seed · results reported with intervals",
-  domains: ["rl"],
+  status: "Research demo with one training seed, results reported with intervals",
   stack: ["Python", "PyTorch", "Streamlit", "NumPy"],
   repo: "https://github.com/MoallaMelek/Reinforcement-Learning-Memory-Dungeon",
   headline: { value: "100 → 43", label: "escapes out of 100 when the GRU's hidden state is reset mid-episode" },
   cover: m(S, "hidden-control", "Heatmap of the GRU hidden state across 34 decisions in the intact control episode"),
-  hue: 265,
   limits: [
     "The strong result concerns retaining a one-time cue in a controlled detour, not learned memory of a door's location.",
     "Quick procedural exploration runs are undertrained and weak; they do not support a generalization claim.",
@@ -76,13 +74,12 @@ export const memoryDungeon: Project = {
       blocks: [
         {
           type: "gallery",
-          columns: 2,
           items: [
             m(S, "memory-reset", "Success rate after resetting memory at different points of the episode", "Memory deletion: success falls to chance."),
             m(S, "memory-noise", "Success rate as Gaussian noise of increasing size is injected into the hidden state", "Corruption dose-response: graded, not binary."),
           ],
         },
-        { type: "media", media: m(S, "training-curves", "PPO training curves for the three architectures"), size: "wide" },
+        { type: "media", media: m(S, "training-curves", "PPO training curves for the three architectures") },
         {
           type: "table",
           caption: "Cue-to-decision distance sweep. Every delay exceeds the history-4 window, so this sweep does not locate that window's boundary.",
@@ -97,8 +94,7 @@ export const memoryDungeon: Project = {
     },
     {
       id: "system",
-      title: "Under the hood",
-      deep: true,
+      title: "How it is built",
       blocks: [
         {
           type: "flow",

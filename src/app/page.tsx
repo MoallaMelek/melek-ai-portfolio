@@ -1,272 +1,185 @@
-import { CopyButton } from "@/components/CopyButton";
-import { WorkIndex } from "@/components/WorkIndex";
-import { LabWork } from "@/components/LabWork";
-import { domains, lab, projects } from "@/content";
-import { SITE_URL, profile, timeline } from "@/content/profile";
-import type { DomainId } from "@/content/types";
+import { Dock } from "@/components/hand/Dock";
+import { Hero } from "@/components/hand/Hero";
+import { Network } from "@/components/hand/Network";
+import { Outro } from "@/components/hand/Outro";
+import { AutoVideo } from "@/components/Media";
+import { CrashLab } from "@/components/play/CrashLab";
+import { Desktop } from "@/components/play/Desktop";
+import { Dungeon } from "@/components/play/Dungeon";
+import { Goblin } from "@/components/play/Goblin";
+import { Piano } from "@/components/play/Piano";
+import { Telekinesis } from "@/components/play/Telekinesis";
+import { Room } from "@/components/Room";
+import { hydra } from "@/content/projects/hydra";
+import { SITE_URL, certificates, jobs, profile } from "@/content/profile";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/#profile`,
+  url: `${SITE_URL}/`,
+  name: `${profile.name}, AI engineering portfolio`,
+  mainEntity: { "@id": `${SITE_URL}/#person` },
+  primaryImageOfPage: { "@id": `${SITE_URL}/#portrait` },
+};
 
 export default function Home() {
-  const order = [
-    "reward-goblin",
-    "vector",
-    "hydra",
-    "ghosthands",
-    "telekinesis",
-    "memory-dungeon",
-    "payment-observability",
-    "protein-synthesis",
-  ];
-  const selected = order.map((slug) => projects.find((p) => p.slug === slug)!);
   return (
-    <div className="showcase-home">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "@id": `${SITE_URL}/#profile`,
-        url: `${SITE_URL}/`,
-        name: `${profile.name} — AI engineering portfolio`,
-        mainEntity: { "@id": `${SITE_URL}/#person` },
-        primaryImageOfPage: { "@id": `${SITE_URL}/#portrait` },
-      }) }} />
-      <section className="intro wrap" aria-labelledby="hero-title">
-        <div className="intro__eyebrow label">
-          <span>AI engineering student · ESPRIT</span>
-          <span>Tunis, Tunisia / 2026</span>
-        </div>
-        <div className="intro__grid">
-          <div className="intro__copy">
-            <p className="intro__name">Melek Moalla</p>
-            <h1 id="hero-title">
-              I build AI.
-              <br />
-              Then I test
-              <br />
-              <span>its limits.</span>
-            </h1>
-            <p className="intro__description">
-              Hands become interfaces. Agents learn to cheat. Models learn to
-              remember. I build these systems—and measure what actually works.
-            </p>
-            <div className="intro__actions">
-              <a className="primary-cta" href="#work">
-                Explore the work <span aria-hidden>↘</span>
-              </a>
-              <a className="link-arrow" href={`mailto:${profile.email}`}>
-                Let&apos;s talk ↗
-              </a>
-            </div>
-            <p className="intro__availability">
-              <span aria-hidden /> Open to AI / ML internships
-            </p>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Hero />
+
+      <div id="work">
+        <Room
+          slug="gestbot"
+          title={["407 numbers", "did that"]}
+          lead="This is the network that was reading the hand, drawn as it thinks. It was made to fit on an Arduino, a chip with 2 KB of memory. The same weights are running in this page."
+          facts={[
+            { value: "2.08 ms", label: "per decision on a simulated Arduino chip" },
+            { value: "83%", label: "right on photos of 929 real people, after training only on computer-made hands" },
+            { value: "98%", label: "for the next version, which has also seen real photos" },
+          ]}
+        >
+          <div className="wrap">
+            <Network />
           </div>
-          <figure className="intro__portrait">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/melek-portrait.webp"
-              alt="Portrait of Melek Moalla"
-              width={800}
-              height={1000}
-              fetchPriority="high"
-            />
-            <figcaption>
-              <span>Melek Moalla</span>
-              <span>Student. Builder. Always testing.</span>
-            </figcaption>
-            <span className="intro__portrait-index" aria-hidden>
-              MM / 01
-            </span>
-          </figure>
-        </div>
-        <div className="intro__foot">
-          <span className="label">
-            Computer vision / Reinforcement learning / AI agents
-          </span>
-          <a className="mono" href={profile.github}>
-            GitHub ↗
-          </a>
-          {profile.linkedin ? (
-            <a className="mono" href={profile.linkedin}>
-              LinkedIn ↗
-            </a>
-          ) : null}
-          <a className="mono" href="/Melek-Moalla-CV.pdf">
-            CV ↗
-          </a>
-        </div>
-      </section>
-      <section
-        className="work-section wrap"
-        id="work"
-        aria-labelledby="work-title"
-      >
-        <div className="section-intro">
-          <span className="label">01 / Selected work</span>
-          <h2 id="work-title">
-            Built to be seen.
-            <br />
-            <span>Backed by evidence.</span>
-          </h2>
-          <p>
-            Start with the demo. Open a case study for the decisions,
-            experiments, and limits behind it.
-          </p>
-        </div>
-        <WorkIndex
-          filters={(Object.keys(domains) as DomainId[]).map((id) => ({
-            id,
-            label:
-              id === "rl"
-                ? "Reinforcement learning"
-                : id === "vision"
-                  ? "Computer vision"
-                  : domains[id].short,
-            count: projects.filter((p) => p.domains.includes(id)).length,
-          }))}
-          items={selected.map((p) => ({
-            slug: p.slug,
-            title: p.title,
-            year: p.year,
-            deepLearning: p.stack.includes("PyTorch") || p.stack.includes("TensorFlow"),
-            domains: p.domains,
-            domainLabels: p.domains
-              .map((d) =>
-                d === "vision"
-                  ? "Computer vision"
-                  : d === "rl"
-                    ? "Reinforcement learning"
-                    : domains[d].label,
-              )
-              .join(" · "),
-            headline: p.headline,
-            peek: p.preview ?? p.cover,
-            description: p.oneLiner,
-            limit: p.limits[0],
-          }))}
-        />
-      </section>
-      <section
-        className="about-section wrap"
-        id="path"
-        aria-labelledby="about-title"
-      >
-        <div className="section-intro">
-          <span className="label">02 / Behind the work</span>
-          <h2 id="about-title">
-            Curiosity first.
-            <br />
-            <span>Rigor follows.</span>
-          </h2>
-        </div>
-        <div className="about-summary">
+        </Room>
+
+        <Room
+          slug="declic"
+          title={["DÉCLIC"]}
+          lead="A music teacher in one app. It listens to you play, watches your fingers, reads a photo of your score and tells you what to practise next. More than ten AI models, all on a normal laptop."
+          facts={[
+            { value: "99.7%", label: "of notes read exactly from printed four-part scores it had never seen" },
+            { value: "~1,000", label: "automated tests" },
+          ]}
+          className="room--piano"
+        >
+          <Piano />
+        </Room>
+
+        <Room
+          slug="reward-goblin"
+          title={["Reward", "Goblin"]}
+          lead="I told an AI to push a box into the exit and paid it in points. It found a way to earn the points without doing the job. These are recordings of real trained agents."
+          facts={[
+            { value: "53.5 to 3.9", label: "points: the cheater against the honest solution" },
+            { value: "7 of 7", label: "badly written rules paid the cheater more than the honest solution" },
+            { value: "80%", label: "success once the rule paid for the result, on the map it trained on" },
+          ]}
+        >
+          <div className="wrap">
+            <Goblin />
+          </div>
+        </Room>
+
+        <Room
+          slug="agent-crash-lab"
+          title={["Agent", "Crash Lab"]}
+          lead="An AI agent is paying for an order and its process dies. When it comes back, does the customer pay twice? Pick the moment and find out."
+          facts={[
+            { value: "35 of 92", label: "recorded scenarios repeated a payment or a message" },
+            { value: "3 for 3", label: "every scenario gave the same result each time" },
+          ]}
+        >
+          <div className="wrap">
+            <CrashLab />
+          </div>
+        </Room>
+
+        <Room
+          slug="memory-dungeon"
+          title={["Dungeon", "with Amnesia"]}
+          lead="At the start, a torch shows this agent a symbol, then goes out for good. The agent needs that symbol 33 decisions later to escape. Each column is what it is holding in memory."
+          facts={[
+            { value: "100 of 100", label: "escapes with its memory intact" },
+            { value: "43 of 100", label: "when the memory is erased halfway" },
+          ]}
+        >
+          <div className="wrap">
+            <Dungeon />
+          </div>
+        </Room>
+
+        <Room
+          slug="vector"
+          title={["Vector"]}
+          lead="Move the windows of a real Windows PC with your bare hands and an ordinary webcam. Pinch to grab, let go while moving to throw."
+          facts={[
+            { value: "0", label: "accidental clicks, drags or throws in the stress test with random hand movements" },
+            { value: "120 Hz", label: "movement, from a 30 frames per second camera" },
+          ]}
+        >
+          <div className="wrap">
+            <Desktop />
+          </div>
+        </Room>
+
+        <Room
+          slug="telekinesis"
+          title={["Telekinesis"]}
+          lead="Touch something on your desk through the webcam, pinch, and lift it out of the picture. The app fills in the desk behind it, on a laptop with no graphics card."
+        >
+          <div className="wrap">
+            <Telekinesis />
+          </div>
+        </Room>
+
+        <Room
+          slug="hydra"
+          title={["Hydra"]}
+          lead="A desktop app that runs coding agents as a team. One plans, one builds, another reviews, and Hydra runs the tests itself. This is a real mission, replayed."
+          facts={[{ value: "Blocked", label: "One mission broke a test. Hydra caught it and nothing reached the project." }]}
+        >
+          <div className="wrap">
+            <div className="screen">
+              <AutoVideo media={hydra.cover!} />
+            </div>
+          </div>
+        </Room>
+      </div>
+
+      <section className="room tone-white about" id="about" data-room aria-labelledby="about-h">
+        <div className="wrap about__grid">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/melek-portrait.webp" alt="Melek Moalla" width={800} height={1000} loading="lazy" />
           <div>
-            <p className="lede">
-              I&apos;m an AI engineering student at ESPRIT in Tunis. I like
-              problems where the obvious metric lies.
+            <h2 id="about-h" className="title">
+              <span>First in</span>
+              <span>my year</span>
+            </h2>
+            <p className="lead">
+              I&apos;m in my fourth year of AI engineering at ESPRIT in Tunis and graduate in 2028. I&apos;ve done three internships, and I also build websites
+              and loyalty apps for <a href={profile.business}>local businesses</a>.
             </p>
-            <p>
-              Agents that game rewards. Gestures that trigger by accident.
-              Models that only work on the layout they trained on. Building the
-              system is half the work; finding out where it fails is the other
-              half.
-            </p>
-            <p>
-              I work with coding agents as collaborators and review what they
-              produce. That experience led me to build Hydra.
-            </p>
-            <div className="about-links">
-              <a className="link-arrow" href="/Melek-Moalla-CV.pdf">
-                Read my CV ↗
-              </a>
-              <a className="link-arrow ext" href={profile.github}>
-                Explore the source
-              </a>
-            </div>
-          </div>
-          <div className="credentials">
-            <div>
-              <span className="label">ESPRIT / 2024–25</span>
-              <strong>First in my class.</strong>
-              <p>
-                Annual class ranking. AI engineering degree expected in 2028.
-              </p>
-            </div>
-            <div>
-              <span className="label">Learning / NVIDIA</span>
-              <strong>ML. Deep learning. Generative AI.</strong>
-              <p>Certificates supporting the work you see here.</p>
-            </div>
-            <div>
-              <span className="label">Experience / Three internships</span>
-              <strong>From interfaces to AI systems.</strong>
-              <p>MS Solutions Group · Telnet · Shamash IT</p>
-            </div>
-          </div>
-        </div>
-        <details className="career-details">
-          <summary>
-            Education & experience <span aria-hidden>+</span>
-          </summary>
-          <ol className="timeline" aria-label="Education and experience">
-            {timeline.map((t, i) => (
-              <li key={i}>
-                <time>{t.when}</time>
-                <i className={`k k--${t.kind}`} aria-hidden />
-                <div>
-                  <b>{t.what}</b>
-                  {t.detail ? <span>{t.detail}</span> : null}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </details>
-      </section>
-      <section
-        className="lab-section wrap"
-        id="lab"
-        aria-labelledby="lab-title"
-      >
-        <div className="section-intro">
-          <span className="label">03 / The wider lab</span>
-          <h2 id="lab-title">Still exploring.</h2>
-          <p>Earlier work, team projects, and what I&apos;m building next.</p>
-        </div>
-        <LabWork items={lab} />
-      </section>
-      <section
-        className="contact contact--showcase"
-        id="contact"
-        aria-labelledby="contact-h"
-      >
-        <div className="wrap">
-          <span className="label">04 / Let&apos;s build something</span>
-          <h2 className="contact__title" id="contact-h">
-            Have a hard
-            <br />
-            <span>problem?</span>
-          </h2>
-          <p className="contact__invitation">
-            I&apos;m looking for AI / ML internships and teams where I can
-            build, test, and keep learning.
-          </p>
-          <div className="contact__rows">
-            <div className="contact__row">
-              <span className="label">Email</span>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <CopyButton text={profile.email} label="Copy email" />
-            </div>
-            <div className="contact__row">
-              <span className="label">Find me</span>
-              <div className="professional-links">
-                <a href={profile.github}>GitHub ↗</a>
-                {profile.linkedin ? (
-                  <a href={profile.linkedin}>LinkedIn ↗</a>
-                ) : null}
-                <a href="/Melek-Moalla-CV.pdf">CV ↗</a>
-              </div>
-            </div>
+            <h3>Internships</h3>
+            <ul className="jobs">
+              {jobs.map((j) => (
+                <li key={j.where}>
+                  <b>{j.where}</b>
+                  <span>
+                    {j.role}, {j.when}
+                  </span>
+                  <p>{j.what}</p>
+                </li>
+              ))}
+            </ul>
+            <h3>Certificates</h3>
+            <ul className="certs">
+              {certificates.map((c) => (
+                <li key={c.url}>
+                  <a href={c.url}>
+                    <b>{c.by}</b> {c.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
-    </div>
+
+      <Outro />
+      <Dock />
+    </>
   );
 }

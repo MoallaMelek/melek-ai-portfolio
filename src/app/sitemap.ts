@@ -5,7 +5,7 @@ import { SITE_URL } from "@/content/profile";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-10-04");
+  const now = new Date("2026-12-27");
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "monthly", priority: 1,
       images: [`${SITE_URL}/melek-portrait.webp`] },

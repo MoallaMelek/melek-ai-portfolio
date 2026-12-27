@@ -8,11 +8,38 @@
   "headers": [
     {
       "source": "/(.*)\\.(mp4|webp|png|svg)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/_next/static/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/projects/ghosthands/",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/projects/payment-observability/",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/projects/protein-synthesis/",
+      "destination": "/#work",
+      "permanent": false
     }
   ]
 }
