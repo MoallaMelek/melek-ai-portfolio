@@ -1,4 +1,5 @@
 import { hand } from "@/lib/hand/engine";
+import { drawFlat } from "@/lib/hand/flat";
 import { HandRenderer } from "@/lib/hand/render";
 import { ROOMS } from "@/lib/rooms";
 
@@ -66,7 +67,7 @@ export function mountStage({ root: el, wipe: paint, canvas: cv, layout, onFrame,
       if (renderer === undefined) renderer = HandRenderer.create(cv);
       const ink = ROOMS[hand.getSnapshot().lamps].ink;
       if (renderer) renderer.draw(hand.points, hand.palm(), place.x, place.y, place.unit, ink, dt);
-      else sketch(cv, place, ink.fill);
+      else drawFlat(cv, hand.points, hand.palm(), place, ink);
       onFrame?.();
     };
 
@@ -98,25 +99,4 @@ export function mountStage({ root: el, wipe: paint, canvas: cv, layout, onFrame,
       anim?.cancel();
       window.removeEventListener("pointermove", look);
     };
-}
-
-const BONES = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [0, 17, 18, 19, 20], [5, 9, 13, 17]];
-
-/** Plain line drawing for browsers without WebGL 2. */
-function sketch(cv: HTMLCanvasElement, at: { x: number; y: number; unit: number }, color: string) {
-  const ctx = cv.getContext("2d");
-  if (!ctx) return;
-  cv.width = cv.clientWidth;
-  cv.height = cv.clientHeight;
-  const [px, py] = hand.palm();
-  const X = (i: number) => at.x + (hand.points[i * 3] - px) * at.unit;
-  const Y = (i: number) => at.y - (hand.points[i * 3 + 1] - py) * at.unit;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = at.unit * 0.22;
-  ctx.lineCap = ctx.lineJoin = "round";
-  for (const b of BONES) {
-    ctx.beginPath();
-    b.forEach((i, k) => (k ? ctx.lineTo(X(i), Y(i)) : ctx.moveTo(X(i), Y(i))));
-    ctx.stroke();
-  }
 }

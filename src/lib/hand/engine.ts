@@ -28,7 +28,7 @@ class HandEngine {
   private value = Float32Array.from(this.target);
   private velocity = new Float32Array(14);
   private decision = new Decision(0);
-  private snap: Snapshot = { lamps: 0, cls: 1, conf: 255, mode: "rest", camera: "off", message: "" };
+  private snap: Snapshot = { lamps: 0, cls: 1, conf: 100, mode: "rest", camera: "off", message: "" };
   private subs = new Set<() => void>();
   private frames = new Set<(now: number) => void>();
   private raf = 0;

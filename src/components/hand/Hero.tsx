@@ -12,8 +12,13 @@ import { mountStage } from "./stage";
 const NAME = ["M", "E", "L", "E", "K"];
 const FINGERS = ["thumb", "index finger", "middle finger", "ring finger", "little finger"];
 
-const layout = (w: number, h: number) =>
-  w > 900 ? { x: w * 0.5, y: h * 0.74, unit: Math.min(h * 0.335, w * 0.225) } : { x: w * 0.5, y: h * 0.76, unit: Math.min(h * 0.27, w * 0.42) };
+/** The middle finger reaches the letters, whatever the shape of the window. */
+const layout = (w: number, h: number) => {
+  if (w <= 900) return { x: w * 0.5, y: h * 0.76, unit: Math.min(h * 0.27, w * 0.42) };
+  const unit = Math.min(h * 0.335, w * (w < 1200 ? 0.2 : 0.225));
+  const name = Math.min(92, Math.max(58, h * 0.085)) + 0.68 * Math.min(w * 0.184, h * 0.47);
+  return { x: w * 0.5, y: Math.min(h * 0.74, name + 1.3 * unit), unit };
+};
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);

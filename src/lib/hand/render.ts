@@ -109,7 +109,7 @@ export class HandRenderer {
     try {
       return new HandRenderer(canvas, gl);
     } catch (e) {
-      console.warn("Hand shader failed, using the line drawing.", e);
+      console.warn("Hand shader failed, using the flat drawing.", e);
       return null;
     }
   }
@@ -184,7 +184,7 @@ export class HandRenderer {
     gl.uniform1f(this.u(this.march, "unit"), unit * s);
     // The forearm keeps coming from below, whichever way the hand points.
     const l = Math.hypot(pts[27], pts[28]) || 1;
-    const a = [(-pts[27] / l) * (pts[27] > 0 ? 0.3 : 0.12), (-pts[28] / l) * 0.25 - 0.95, -0.12];
+    const a = [(-pts[27] / l) * (pts[27] > 0 ? 0.3 : 0.05), (-pts[28] / l) * 0.25 - 0.95, -0.12];
     gl.uniform3f(this.u(this.march, "arm"), a[0] * 2.6, a[1] * 2.6, a[2] * 2.6);
     for (let k = 0; k < 4; k++) {
       const m = (5 + 4 * k) * 3;

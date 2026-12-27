@@ -52,7 +52,7 @@ h3 { font: 800 22px/1.15 var(--display); font-stretch: 112%; }
 .hero__hand { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__left, .hero__right { position: absolute; bottom: clamp(20px, 4.5vh, 48px); display: grid; gap: 16px; }
 .hero__left { left: var(--pad); width: min(23vw, 350px); }
-.hero__right { right: var(--pad); width: min(27vw, 380px); }
+.hero__right { right: var(--pad); width: clamp(300px, 27vw, 380px); }
 .hero__lead { font-size: clamp(21px, 1.7vw, 27px); font-weight: 750; line-height: 1.22; text-wrap: balance; }
 .hero__read { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
 .hero__read b { font: 850 clamp(22px, 1.9vw, 30px)/1 var(--display); font-stretch: 105%; }
@@ -281,6 +281,11 @@ td.n { font-weight: 800; font-variant-numeric: tabular-nums; }
 .next:hover .title { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .08em; }
 .nf { min-height: 100svh; display: grid; align-content: center; gap: 26px; }
 
+@media (max-width: 1200px) {
+  .hero__left, .hero__right { font-size: 16px; }
+  .hero .gestures { gap: 2px 10px; }
+  .hero .gestures button { gap: 7px; }
+}
 @media (max-width: 900px) {
   body { font-size: 17px; }
   .hero { --stage: clamp(400px, 66svh, 620px); height: auto; min-height: 100svh; padding: calc(var(--stage) + 26px) var(--pad) 40px; display: grid; gap: 34px; }

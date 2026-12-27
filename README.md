@@ -49,7 +49,7 @@ tests/              includes a check of the classifier against its Python refere
 ```
 
 - **Classifier.** `src/lib/hand/model.ts` ports GestBot's integer inference. The test compares it, output for output, with the Python reference on 420 samples.
-- **Hand.** Ray-marched in WebGL 2 into a small buffer, then printed as a halftone at full resolution. Browsers without WebGL 2 get a line drawing.
+- **Hand.** Ray-marched in WebGL 2 into a small buffer, then printed as a halftone at full resolution. Browsers without WebGL 2 get a flatter version of the same print, drawn on the CPU.
 - **Webcam.** MediaPipe loads only after the button is pressed, from jsDelivr and Google Storage. Frames are processed in the browser and never uploaded.
 - **Reduced motion.** The hand stays open and still, colours change without the wipe, replays wait for a click.
 
